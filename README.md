@@ -1,5 +1,85 @@
-> **Ovia Inc fork** — We maintain this fork of [NandhaKishorM/laya](https://github.com/NandhaKishorM/laya) because typed, fast decisions are the missing layer in most agent systems: Laya makes choice, score, and yes/no decisions over any text in a single forward pass, in 100+ languages, instead of generating paragraphs. We evaluate it for context engineering and agent routing work. Upstream credit: the Laya authors and convaiinnovations on Hugging Face. License: Apache-2.0 (see LICENSE). The upstream project is documented below.
+# Ovia Inc: Laya (fork of NandhaKishorM/laya)
 
+![Ovia Inc — Laya benchmark chart, Laya against Jev style decision models on shared public datasets](assets/laya_vs_jev_full.png)
+
+We maintain this fork of [NandhaKishorM/laya](https://github.com/NandhaKishorM/laya), a multilingual, non-autoregressive System 1 decision engine: typed choice, score, and yes/no decisions over any text in a single forward pass, in 100+ languages, with a router that picks the right checkpoint per request. Upstream credit: the Laya authors and convaiinnovations on Hugging Face. Licence: Apache-2.0 (see LICENSE).
+
+**Our main site:** https://oviainc.github.io/ai-services/
+
+**Upstream repository:** https://github.com/NandhaKishorM/laya
+
+## What this is
+
+The decision engine seat of the decision models group in our collection, at the core of our context engineering work:
+
+- The complete upstream project at the fork point: typed decisions (choice, score, and yes/no, named noul in the upstream text) over any state (text, email, ticket, or JSON document) in a single forward pass, with no text generation to parse.
+- Speed as the headline property, in upstream's own measured terms: 33 ms for one question and 7.2 ms per question batched, measured on a T4, with a router that picks the right checkpoint per request.
+- Training against strictly proper scoring rules (RLCD in the upstream text), so scores are read as calibrated decisions rather than as generated confidence.
+- A model and demo surface beyond the code: checkpoints on Hugging Face under convaiinnovations, a PyPI package, and a hosted demo, all linked from the upstream header.
+
+Upstream carries about 36,073 stars at the time of this pass.
+
+## Story
+
+Laya opened as a public project under NandhaKishorM on September 18, 2026. The origin preserved in this repository is a missing layer in agent systems: most work that looks like language work is, at the decision point, a typed choice (route this ticket, score this risk, answer yes or no), and generating paragraphs to reach that choice adds latency, cost, and a parsing problem. Laya answers with a System 1 shape: one forward pass, a typed result, and a router across checkpoints, in more than 100 languages.
+
+We forked the project on September 24, 2026, at the September 23, 2026 snapshot (tip commit 1e28ac2, the 0.3.11 release), into the decision models group of the Oviainc collection. In role, this fork is the decision engine seat: the reference implementation for typed decisions, beside its native Apple silicon runtime (laya-mlx-ovia-inc), the trainable small model family (kev-ovia-inc), and the conversion route from any large model (AnyJev-ovia-inc).
+
+What we evaluate here is the decision layer in practice:
+
+- **Typed decisions against generation**: the same routing, scoring, and gating questions answered by Laya and by a generating model: accuracy, calibration, latency, and cost per decision.
+- **Router behaviour**: checkpoint selection per request: whether the router picks well across languages and question types, and what a wrong pick costs.
+- **Multilingual depth**: decisions in French, Spanish, and English first, then across the wider 100+ language claim, since our work ships multilingual by default.
+- **Serving shape**: the upstream server, its auth and limits work visible at the fork point, read as the production surface for a decision service.
+
+Where the project fits our work:
+
+- **AI agents**: a direct fit: routing, gating, and approval decisions inside agent loops, at a speed and cost that allow a decision at every step.
+- **Context engineering**: a direct fit: compaction, retrieval, and handoff choices are typed decisions over context, and this is the shelf where those choices get a dedicated model.
+- **Business intelligence and data**: scoring and classifying records, tickets, and documents as a data operation, with calibrated scores that read cleanly in a report.
+- **Virtual production**: a lighter fit: fast content and asset decisions in a pipeline (select, rank, approve) where a generating model would be slow and hard to audit.
+
+## Languages
+
+Upstream ships no translated README editions in this repository, so the French and Spanish editions of the Ovia section follow here; the upstream body below stands in its original English.
+
+### OVIA en français
+
+OVIA est un studio et un laboratoire qui conçoit, construit et exploite des technologies pour tous, dans tous les domaines : des technologies qui répondent, apprennent, créent, immergent, protègent et durent, le tout géré de bout en bout. Laya figure sur l'étagère des modèles de décision de notre collection comme le moteur de décision : des décisions typées (choix, score, oui ou non) sur tout texte, en un seul passage, dans plus de 100 langues. Nous évaluons la précision, le calibrage, la latence et le comportement du routeur, aux côtés de son exécution native sur Apple silicon.
+
+### OVIA en español
+
+OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquier persona, en cualquier dominio: tecnología que responde, aprende, crea, sumerge, protege y perdura, todo gestionado de principio a fin. Laya está en el estante de modelos de decisión de nuestra colección como el motor de decisión: decisiones tipadas (elección, puntuación, sí o no) sobre cualquier texto, en una sola pasada, en más de 100 idiomas. Evaluamos la precisión, la calibración, la latencia y el comportamiento del enrutador, junto a su ejecución nativa en Apple silicon.
+
+## Modifications by Ovia Inc
+
+Documentation only. Upstream code and content are unchanged from the fork point, except for documentation added by us: a short fork note on October 30, 2026, replaced by this expanded treatment (Ovia section, story, picture, language editions, and repository details) on November 30, 2026. Where a later commit in this repository says otherwise, that commit governs.
+
+## Sync status
+
+Severely stale, by the numbers of this pass. This fork carries the September 23, 2026 snapshot (tip commit 1e28ac2) plus documentation commits of our own. A cross-repository compare at this pass records the fork as ahead by 1 documentation commit and behind by 2,859 commits, at merge base 1e28ac2, with upstream still very active on November 30, 2026. No sync was applied in this pass; at this distance a sync is a fresh snapshot adoption, recommended as a deliberate decision in the rotation ledger.
+
+## Related repositories
+
+- [ai-services](https://github.com/Oviainc/ai-services): our flagship site: AI agents, machine learning in production, and AI products for business
+- [laya-mlx-ovia-inc](https://github.com/Oviainc/laya-mlx-ovia-inc): the native MLX runtime for Laya decisions on Apple silicon
+- [kev-ovia-inc](https://github.com/Oviainc/kev-ovia-inc): the trainable small decision model family, built on Qwen3.5
+- [AnyJev-ovia-inc](https://github.com/Oviainc/AnyJev-ovia-inc): the conversion route: any large model turned into a decision model, with no training
+- [nimble-ovia-inc](https://github.com/Oviainc/nimble-ovia-inc): local typed decisions with contrastive data curation and model evaluation
+
+## Working with us
+
+Start from our site: https://oviainc.github.io/ai-services/: the contact form there is the fastest way to reach us.
+
+## Licence
+
+Apache-2.0, as recorded in the LICENSE file in this fork and upstream. Upstream credit remains with the Laya authors.
+
+---
+
+Ovia Inc: Artificial Intelligence and Context Engineering. Based in Canada, working wherever the work is.
+
+---
 
 <p align="center">
   <picture>
